@@ -25,6 +25,11 @@ npx oxlint src/App.jsx   # 1ファイルだけ検査
 - 起動の流れ：`index.html` → `src/main.jsx`（`StrictMode` で描画）→ `src/App.jsx`。
 - `App.jsx` だけで、メモの追加（カテゴリー「仕事・個人・アイデア」を選択）と一覧表示（作成日時つき・新しい順）、カテゴリーでの絞り込み、カード内での編集（本文とカテゴリー）と削除を行う。見た目は `src/App.css`（CSS ライブラリは使っていない）。メモは `useState` で持ち、変わるたびにローカルストレージ（キー `memo-app:memos`）へ保存して、ページを開いた時に読み込む。コンポーネント分割はしていない。
 
+## 変更する時の注意
+
+- 保存形式は `{ id, text, category, createdAt }`（`createdAt` は文字列）。`loadMemos` は読めないメモを除外し、直後の保存で上書きするので、除外されたメモは失われる（全体が読めない場合は全件）。形式を変える時は、古いデータの変換を入れる。
+- カテゴリーは `App.jsx` の `CATEGORIES` で定義し、色は `App.css` の `.memo-category.<className>` で指定する。追加する時は両方を直す。名前の変更・削除をすると、該当する保存済みメモは先頭のカテゴリーに置き換わる。
+
 ## Lint ルール（`.oxlintrc.json`）
 
 - `react/rules-of-hooks`：エラー。
@@ -33,6 +38,7 @@ npx oxlint src/App.jsx   # 1ファイルだけ検査
 ## 環境
 
 - Git で管理している（ブランチは `main`）。
+- GitHub の公開リポジトリ：https://github.com/luckyman/memo-app
 
 
 ## Claude Code の権限設定（`.claude/settings.json`）
