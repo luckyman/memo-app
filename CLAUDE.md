@@ -32,7 +32,7 @@ npx oxlint src/App.jsx   # 1ファイルだけ検査
 
 ## 環境
 
-- Git リポジトリではない。
+- Git で管理している（ブランチは `main`）。
 
 
 ## Claude Code の権限設定（`.claude/settings.json`）
